@@ -1,0 +1,6 @@
+{
+  "name": "Kit Natal Encantado na Escola",
+  "description": "Materiais natalinos digitais em PDF prontos para imprimir e montar na Educação Infantil: decoração de sala, personagens, painel, atividades pedagógicas e desenhos para colorir.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
