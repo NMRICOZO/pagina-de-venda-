@@ -8,6 +8,7 @@ import { MaterialsGallerySection } from './components/MaterialsGallerySection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { BenefitsSection } from './components/BenefitsSection';
 import { ClassroomShowcaseSection } from './components/ClassroomShowcaseSection';
+import { StoriesReviewsSection } from './components/StoriesReviewsSection';
 import { VslSection } from './components/VslSection';
 import { OfferSection } from './components/OfferSection';
 import { FaqSection } from './components/FaqSection';
@@ -87,7 +88,12 @@ export default function App() {
             <ClassroomShowcaseSection />
           </motion.div>
 
-          {/* Seção 9: Oferta Oficial (R$ 24,90) */}
+          {/* Seção 9: Avaliações e Inspirações em formato Stories */}
+          <motion.div {...sectionTransition}>
+            <StoriesReviewsSection />
+          </motion.div>
+
+          {/* Seção 10: Oferta Oficial (R$ 24,90) */}
           <motion.div {...sectionTransition}>
             <OfferSection />
           </motion.div>
