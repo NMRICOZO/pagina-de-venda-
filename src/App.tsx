@@ -49,47 +49,45 @@ export default function App() {
         <Navbar />
 
         <main className="flex-1">
-          {/* Seção 1: Hero / Primeira Dobra */}
+          {/* Seção 1: VSL no topo da página */}
           <div ref={heroTriggerRef}>
-            <HeroSection />
+            <VslSection />
           </div>
 
-          {/* Seção 2: Identificação com a Professora */}
+          {/* Seção 2: Apresentação visual do Kit */}
+          <HeroSection />
+
+          {/* Seção 3: Identificação com a Professora */}
           <motion.div {...sectionTransition}>
             <ProblemSection />
           </motion.div>
 
-          {/* Seção 3: Apresentação do Produto + 8 Categorias + 6 Personagens */}
+          {/* Seção 4: Apresentação do Produto + 8 Categorias + 6 Personagens */}
           <motion.div {...sectionTransition}>
             <SolutionSection />
           </motion.div>
 
-          {/* Seção 4: Mostre o que a Professora Recebe (Páginas por dentro) */}
+          {/* Seção 5: Mostre o que a Professora Recebe (Páginas por dentro) */}
           <motion.div {...sectionTransition}>
             <MaterialsGallerySection />
           </motion.div>
 
-          {/* Seção 5: Como Funciona (4 Etapas) */}
+          {/* Seção 6: Como Funciona (4 Etapas) */}
           <motion.div {...sectionTransition}>
             <HowItWorksSection />
           </motion.div>
 
-          {/* Seção 6: Benefícios (6 Cards) */}
+          {/* Seção 7: Benefícios (6 Cards) */}
           <motion.div {...sectionTransition}>
             <BenefitsSection />
           </motion.div>
 
-          {/* Seção 7: Demonstração do Resultado em Sala de Aula */}
+          {/* Seção 8: Demonstração do Resultado em Sala de Aula */}
           <motion.div {...sectionTransition}>
             <ClassroomShowcaseSection />
           </motion.div>
 
-          {/* Espaço reservado para VSL preservado */}
-          <motion.div {...sectionTransition}>
-            <VslSection />
-          </motion.div>
-
-          {/* Seção 8: Oferta Oficial (R$ 24,90) */}
+          {/* Seção 9: Oferta Oficial (R$ 24,90) */}
           <motion.div {...sectionTransition}>
             <OfferSection />
           </motion.div>

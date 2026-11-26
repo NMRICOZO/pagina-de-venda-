@@ -63,32 +63,21 @@ export function HeroSection() {
 
   return (
     <section
-      id="topo"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FFF4DC] via-[#FFFBF2] to-[#FFFFFF] pt-8 pb-14 sm:pt-12 sm:pb-20"
+      id="apresentacao"
+      className="relative overflow-hidden bg-white border-t border-[#17452D]/8 py-12 sm:py-16"
     >
-      {/* Subtle decorative warm corner wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[480px] h-[480px] rounded-full bg-[#F4C542]/12 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 -left-24 w-[380px] h-[380px] rounded-full bg-[#176B3A]/6 blur-3xl"
-      />
-
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Headline, Subheadline, 4 Key Highlights, Price & Primary CTA */}
           <div className="lg:col-span-6 flex flex-col items-start min-w-0">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#176B3A]/10 border border-[#176B3A]/20 text-[#176B3A] text-xs sm:text-sm font-semibold mb-4">
               <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Especial para Educação Infantil</span>
+              <span>Tudo pronto para imprimir e montar</span>
             </div>
 
-            <h1 className="font-display font-bold text-[#17452D] text-[clamp(1.95rem,3.8vw,3.15rem)] leading-[1.13] tracking-tight text-balance mb-4">
-              Transforme sua sala de aula em um Natal Encantado sem precisar
-              criar tudo do zero!
-            </h1>
+            <h2 className="font-display font-bold text-[#17452D] text-[clamp(1.75rem,3.4vw,2.65rem)] leading-[1.15] tracking-tight text-balance mb-4">
+              Conheça tudo o que vem no Kit Natal Encantado na Escola
+            </h2>
 
             <p className="text-[#526456] text-base sm:text-lg leading-relaxed max-w-xl mb-5">
               Tenha materiais natalinos prontos para imprimir, recortar e montar,

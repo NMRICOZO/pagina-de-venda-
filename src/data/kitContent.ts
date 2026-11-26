@@ -18,15 +18,14 @@ import matAtividadesPedagogicas from '../assets/images/mat_atividades_pedagogica
 import matDesenhosColorir from '../assets/images/mat_desenhos_colorir_1794771350035.jpg';
 import matGuiaMontagem from '../assets/images/mat_guia_montagem_1794771293401.jpg';
 
-export const CHECKOUT_URL = 'https://pagseguropix.org/c/oferta-principal-natal-r2490';
+export const CHECKOUT_URL = 'https://lastlink.com/p/CF5E3A5F2/checkout-payment/';
 export const PRODUCT_NAME = 'Kit Natal Encantado na Escola';
 export const PRODUCT_PRICE = 'R$ 24,90';
 
 /**
- * Adicione aqui a URL da VSL (YouTube, Vimeo ou arquivo MP4) quando estiver pronta.
- * Enquanto permanecer null, a página exibirá o player reservado com capa natalina.
+ * URL oficial da VSL (YouTube, Vimeo ou arquivo MP4 local em /public).
  */
-export const VSL_VIDEO_URL: string | null = null;
+export const VSL_VIDEO_URL: string | null = '/assets/aistudio/VSL_Natal_Leve_7a5a70d8.mp4';
 
 export const KIT_ASSETS = {
   heroMockup: heroKitMockup,
