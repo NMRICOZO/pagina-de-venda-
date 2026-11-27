@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   BadgeCheck,
   ChevronLeft,
@@ -40,17 +41,26 @@ function StoryCard({ item, index, total, isActive }: StoryCardProps) {
   const handle = formatInstagramHandle(item.instagramHandle);
 
   return (
-    <article
+    <motion.article
       data-testid={`story-card-${index}`}
       aria-label={`Story de ${handle}: ${item.environmentLabel}`}
-      className="relative snap-center sm:snap-start shrink-0 w-[80vw] max-w-[306px] sm:w-[294px] lg:w-[300px] aspect-[9/16] rounded-[28px] overflow-hidden bg-[#17452D] border border-[#17452D]/15 shadow-[0_18px_36px_-18px_rgba(23,69,45,0.28)] select-none group"
+      initial={{ opacity: 0, scale: 0.92, y: 18 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.48,
+        delay: Math.min(index, 3) * 0.06,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      whileTap={{ scale: 0.985 }}
+      className="relative snap-center sm:snap-start shrink-0 w-[80vw] max-w-[306px] sm:w-[294px] lg:w-[300px] aspect-[9/16] rounded-[28px] overflow-hidden bg-[#17452D] border border-[#17452D]/15 shadow-[0_18px_36px_-18px_rgba(23,69,45,0.28)] select-none group will-change-transform"
     >
       {/* Full-bleed vertical 9:16 classroom photo */}
       <ResilientImage
         src={item.photo}
         alt={item.photoAlt}
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       />
 
       {/* Light top gradient scrim for Instagram Stories header legibility */}
@@ -195,7 +205,10 @@ function StoryCard({ item, index, total, isActive }: StoryCardProps) {
 
           <button
             type="button"
-            onClick={() => setLiked((prev) => !prev)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setLiked((prev) => !prev);
+            }}
             aria-pressed={liked}
             aria-label={liked ? `Remover curtida do story de ${handle}` : `Curtir story de ${handle}`}
             className="w-8 h-8 rounded-full bg-black/30 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-black/45 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
@@ -218,12 +231,25 @@ function StoryCard({ item, index, total, isActive }: StoryCardProps) {
           </span>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 export function StoriesReviewsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{
+    isDown: boolean;
+    startX: number;
+    startScrollLeft: number;
+    pointerId: number | null;
+  }>({
+    isDown: false,
+    startX: 0,
+    startScrollLeft: 0,
+    pointerId: null,
+  });
+
+  const [isPointerDragging, setIsPointerDragging] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
@@ -293,6 +319,55 @@ export function StoriesReviewsSection() {
     setActiveIndex(targetIndex);
   };
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // On mobile touch screens, let native 60fps touch scroll + snap-mandatory handle finger swipes.
+    if (e.pointerType === 'touch') return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a')) return;
+
+    const track = trackRef.current;
+    if (!track) return;
+
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      startScrollLeft: track.scrollLeft,
+      pointerId: e.pointerId,
+    };
+    track.setPointerCapture?.(e.pointerId);
+    setIsPointerDragging(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.isDown) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const deltaX = e.clientX - dragStateRef.current.startX;
+    track.scrollLeft = dragStateRef.current.startScrollLeft - deltaX;
+  };
+
+  const handlePointerUpOrCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.isDown) return;
+    const track = trackRef.current;
+    if (track && dragStateRef.current.pointerId !== null) {
+      try {
+        track.releasePointerCapture?.(dragStateRef.current.pointerId);
+      } catch {
+        // Ignore if capture was already released
+      }
+    }
+    dragStateRef.current.isDown = false;
+    dragStateRef.current.pointerId = null;
+    setIsPointerDragging(false);
+
+    if (track) {
+      const deltaX = e.clientX - dragStateRef.current.startX;
+      if (Math.abs(deltaX) > 24) {
+        updateScrollIndicators();
+      }
+    }
+  };
+
   const handlePrev = () => {
     scrollToIndex(getPrevStoryIndex(activeIndex));
   };
@@ -308,7 +383,7 @@ export function StoriesReviewsSection() {
       className="py-16 sm:py-24 bg-[#FFF8F0] border-y border-[#17452D]/10 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Section Heading + Desktop Controls */}
+        {/* Section Heading + Desktop-Only Navigation Arrows */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9 sm:mb-11">
           <div className="max-w-2xl text-center md:text-left mx-auto md:mx-0">
             <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C62828] mb-2">
@@ -327,7 +402,7 @@ export function StoriesReviewsSection() {
             </p>
           </div>
 
-          {/* Desktop Navigation Arrows */}
+          {/* Desktop Navigation Arrows (hidden on mobile where users drag with their finger) */}
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <button
               type="button"
@@ -350,7 +425,7 @@ export function StoriesReviewsSection() {
           </div>
         </div>
 
-        {/* Stories Interactive Carousel */}
+        {/* Stories Interactive Carousel — native finger-drag on mobile, drag & arrows on desktop */}
         <div
           role="region"
           aria-roledescription="carousel"
@@ -360,9 +435,17 @@ export function StoriesReviewsSection() {
           <div
             ref={trackRef}
             onScroll={updateScrollIndicators}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUpOrCancel}
+            onPointerCancel={handlePointerUpOrCancel}
             tabIndex={0}
             aria-label="Lista de stories das professoras"
-            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pt-1 px-[10vw] sm:px-0 -mx-4 sm:mx-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B3A] rounded-3xl"
+            className={`flex gap-4 sm:gap-5 overflow-x-auto overscroll-x-contain pb-4 pt-1 px-[10vw] sm:px-0 -mx-4 sm:mx-0 [touch-action:pan-x_pan-y] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B3A] rounded-3xl ${
+              isPointerDragging
+                ? 'snap-none cursor-grabbing'
+                : 'snap-x snap-mandatory cursor-grab'
+            }`}
           >
             {STORIES_REVIEWS_ITEMS.map((item, idx) => (
               <StoryCard
@@ -411,8 +494,10 @@ export function StoriesReviewsSection() {
             </div>
 
             <p className="text-xs text-[#526456] text-center sm:text-right">
-              <span className="sm:hidden">Deslize para o lado para ver mais stories</span>
-              <span className="hidden sm:inline">
+              <span className="md:hidden">
+                Arraste com o dedo para o lado para ver mais stories
+              </span>
+              <span className="hidden md:inline">
                 Use as setas ou arraste para ver todos os stories
               </span>
             </p>

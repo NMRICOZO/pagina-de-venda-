@@ -15,6 +15,7 @@ import { FaqSection } from './components/FaqSection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { MobileStickyBar } from './components/MobileStickyBar';
+import { PromoRouletteModal } from './components/PromoRouletteModal';
 
 const sectionTransition = {
   initial: { opacity: 0, y: 18 },
@@ -112,6 +113,8 @@ export default function App() {
         <Footer />
 
         <MobileStickyBar visible={showMobileSticky} />
+
+        <PromoRouletteModal />
       </div>
     </MotionConfig>
   );
